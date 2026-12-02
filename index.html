@@ -1,625 +1,811 @@
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
-	<!-- Required meta tags -->
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link rel="icon" href="img/favicon.png" type="image/png">
-	<title>Deden M.S Portofolio</title>
-	<!-- Bootstrap CSS -->
-	<link rel="stylesheet" href="css/bootstrap.css">
-	<link rel="stylesheet" href="vendors/linericon/style.css">
-	<link rel="stylesheet" href="css/font-awesome.min.css">
-	<link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
-	<!-- main css -->
-	<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deden Muhammad Syarifudin — Solution Engineer & ITSM Specialist</title>
+  <meta name="description" content="Interactive Career Map & Portfolio of Deden Muhammad Syarifudin — Solution Engineer, ITSM Specialist, and Application Support Engineer with 5+ years of enterprise experience." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Radar Pulse Marker for Current Job */
+    .radar-marker {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .radar-dot {
+      width: 14px;
+      height: 14px;
+      background: #10b981;
+      border: 2.5px solid #ffffff;
+      border-radius: 9999px;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.9);
+      z-index: 2;
+    }
+    .radar-ring {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.35);
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      z-index: 1;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      80%, 100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* Past Job Marker */
+    .past-marker {
+      width: 16px;
+      height: 16px;
+      background: #3b82f6;
+      border: 2.5px solid #ffffff;
+      border-radius: 9999px;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+      transition: transform 0.2s ease;
+    }
+    .past-marker:hover { transform: scale(1.25); }
+
+    /* LinkedIn #OPENTOWORK Ring Overlay */
+    .otw-badge-ring {
+      background: linear-gradient(180deg, transparent 48%, rgba(5, 150, 105, 0.95) 68%, #047857 100%);
+    }
+
+    /* Custom Leaflet Popup */
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+      padding: 2px !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35) !important;
+    }
+    .dark .leaflet-popup-content-wrapper,
+    .dark .leaflet-popup-tip {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border: 1px solid #1e293b;
+    }
+
+    /* Print Styling for HR ATS Save-to-PDF */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+    }
+  </style>
 </head>
 
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-emerald-500 selection:text-white">
 
-	<!--================ Start Header Area =================-->
-	<header class="header_area">
-		<div class="main_menu">
-			<nav class="navbar navbar-expand-lg navbar-light">
-				<div class="container">
-					<!-- Brand and toggle get grouped for better mobile display -->
-					<a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a>
-					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-					 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-					</button>
-					<!-- Collect the nav links, forms, and other content for toggling -->
-					<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
-						<ul class="nav navbar-nav menu_nav justify-content-end">
-							<li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
-							<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-							<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-							<li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
-							<li class="nav-item submenu dropdown">
-								<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
-								 aria-expanded="false">Pages</a>
-								<ul class="dropdown-menu">
-									<li class="nav-item"><a class="nav-link" href="elements.html">Elements</a></li>
-									<li class="nav-item"><a class="nav-link" href="portfolio-details.html">Portfolio Details</a></li>
-								</ul>
-							</li>
-							<li class="nav-item submenu dropdown">
-								<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
-								 aria-expanded="false">Blog</a>
-								<ul class="dropdown-menu">
-									<li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-									<li class="nav-item"><a class="nav-link" href="single-blog.html">Blog Details</a></li>
-								</ul>
-							</li>
-							<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-						</ul>
-					</div>
-				</div>
-			</nav>
-		</div>
-	</header>
-	<!--================ End Header Area =================-->
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-mono font-extrabold text-sm">DM</span>
+        <span>Deden<span class="text-emerald-500">.dev</span></span>
+      </a>
 
-	<!--================ Start Home Banner Area =================-->
-	<section class="home_banner_area">
-		<div class="banner_inner">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-7">
-						<div class="banner_content">
-							<h3 class="text-uppercase">Hell0</h3>
-							<h1 class="text-uppercase">I am Deden M.S</h1>
-							<h5 class="text-uppercase">Junior Front End developer</h5>
-							<div class="d-flex align-items-center">
-								<a class="primary_btn" href="https://www.linkedin.com/in/deden-syarifudin-017743155"><span>Hire Me</span></a>
-								<a class="primary_btn tr-bg" href="#"><span>Get CV</span></a>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-5">
-						<div class="home_right_img">
-							<img class="" src="img/banner/home-right.png" alt="">
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Home Banner Area =================-->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#career-map" class="hover:text-emerald-500 transition">Career Map</a>
+        <a href="#experience" class="hover:text-emerald-500 transition">Experience</a>
+        <a href="#projects" class="hover:text-emerald-500 transition">Key Projects</a>
+        <a href="#skills" class="hover:text-emerald-500 transition">Skills & Education</a>
+      </nav>
 
-	<!--================ Start About Us Area =================-->
-	<section class="about_area section_gap">
-		<div class="container">
-			<div class="row justify-content-start align-items-center">
-				<div class="col-lg-5">
-					<div class="about_img">
-						<img class="" src="img/about-us.png" alt="">
-					</div>
-				</div>
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" onclick="toggleTheme()" title="Switch Light / Dark Mode"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-300 transition">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
 
-				<div class="offset-lg-1 col-lg-5">
-					<div class="main_title text-left">
-						<h2>let’s <br>
-							Introduce about <br>
-							myself</h2>
-						<p>
-							Whose given. Were gathered. There first subdue greater. Bearing you Whales heaven 
-							midst their. Beast creepeth. Fish days.
-						</p>
-						<p>
-							Is give may shall likeness made yielding spirit a itself together created after sea 
-							is in beast beginning signs open god you're gathering whose gathered cattle let. 
-							Creature whales fruit unto meat the life beginning all in under give two.
-						</p>
-						<a class="primary_btn" href="#"><span>Download CV</span></a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End About Us Area =================-->
+        <button onclick="window.print()"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-semibold transition">
+          <i class="fa-solid fa-file-arrow-down text-emerald-500"></i>
+          <span>Save CV (PDF)</span>
+        </button>
 
-	<!--================ Srart Brand Area =================-->
-	<section class="brand_area section_gap_bottom">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-6">
-					<div class="row">
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo1.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo2.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo3.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo4.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo5.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo6.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo7.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo8.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-4 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/logo9.png" alt="">
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="offset-lg-2 col-lg-4 col-md-6">
-					<div class="client-info">
-						<div class="d-flex mb-50">
-							<span class="lage">4</span>
-							<span class="smll">Years Experience Working</span>
-						</div>
-						<div class="call-now d-flex">
-							<div>
-								<span class="fa fa-phone"></span>
-							</div>
-							<div class="ml-15">
-								<p>call me now</p>
-								<h3>+62 813 1653 7897</h3>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Brand Area =================-->
+        <a href="https://wa.me/6285155429040?text=Halo%20Deden,%20saya%20tertarik%20dengan%20profil%20dan%20pengalaman%20Anda." target="_blank"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Hire / Contact</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
-	<!--================ Start Features Area =================-->
-	<section class="features_area">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-8 text-center">
-					<div class="main_title">
-						<h2>service offers </h2>
-						<p>
-							Is give may shall likeness made yielding spirit a itself togeth created 
-							after sea <br> is in beast beginning signs open god you're gathering ithe
-						</p>
-					</div>
-				</div>
-			</div>
-			<div class="row feature_inner">
-				<div class="col-lg-3 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s1.png" alt="">
-						<h4>Wp developing</h4>
-						<p>Creeping for female light years that lesser can't evening heaven isn't bearing tree</p>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s2.png" alt="">
-						<h4>UI/ux design</h4>
-						<p>Creeping for female light years that lesser can't evening heaven isn't bearing tree</p>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s3.png" alt="">
-						<h4>Web design</h4>
-						<p>Creeping for female light years that lesser can't evening heaven isn't bearing tree</p>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s4.png" alt="">
-						<h4>seo optimize</h4>
-						<p>Creeping for female light years that lesser can't evening heaven isn't bearing tree</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Features Area =================-->
+  <!-- Hero Section with LinkedIn #OPENTOWORK Avatar & Executive Summary -->
+  <section class="relative overflow-hidden pt-10 pb-12 lg:pt-14 lg:pb-14 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
 
-	<!--================Start Portfolio Area =================-->
-	<section class="portfolio_area" id="portfolio">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-12">
-					<div class="main_title text-left">
-						<h2>quality work <br>
-							Recently done project </h2>
-					</div>
-				</div>
-			</div>
-			<div class="filters portfolio-filter">
-				<ul>
-					<li class="active" data-filter="*">all</li>
-					<li data-filter=".popular">popular</li>
-					<li data-filter=".latest"> latest</li>
-					<li data-filter=".following">following</li>
-					<li data-filter=".upcoming">upcoming</li>
-				</ul>
-			</div>
-	
-			<div class="filters-content">
-				<div class="row portfolio-grid justify-content-center">
-					<div class="col-lg-4 col-md-6 all latest">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p1.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p1.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">minimal design</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all popular">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p2.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p2.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">Paint wall</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all latest">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p3.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p3.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">female light</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all popular">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p4.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p4.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">fourth air</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all following">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p6.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p5.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">together sign</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all upcoming">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p5.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p6.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">multiply fowl</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all upcoming following">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p7.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p7.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">green heaven</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all following">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p8.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p8.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4>fly male</h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all upcoming">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								<img class="img-fluid w-100" src="img/portfolio/p9.jpg" alt="">
-								<div class="overlay"></div>
-								<a href="img/portfolio/p9.jpg" class="img-gal">
-									<div class="icon">
-										<span class="lnr lnr-cross"></span>
-									</div>
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">season face</a></h4>
-								<p>Animated, portfolio</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================End Portfolio Area =================-->
+        <!-- LinkedIn-Style Profile Picture with #OPENTOWORK Frame -->
+        <div class="relative shrink-0 group">
+          <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-emerald-500 via-teal-400 to-sky-500 shadow-2xl shadow-emerald-500/20">
+            <div class="relative w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center">
+              <!-- Place your LinkedIn photo as 'profile.jpg' in the root GitHub repo -->
+              <img src="profile.jpg" alt="Deden Muhammad Syarifudin"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';" />
 
-	<!--================ Start Testimonial Area =================-->
-	<div class="testimonial_area section_gap_bottom">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-8 text-center">
-					<div class="main_title">
-						<h2>client say about me</h2>
-						<p>Is give may shall likeness made yielding spirit a itself togeth created after sea is in beast <br>
-							 beginning signs open god you're gathering ithe</p>
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="testi_slider owl-carousel">
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4">
-        						<img src="img/testimonials/t1.jpg" alt="">
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Elite Martin</h4>
-									<p>Him, made can't called over won't there on divide there male fish beast own his day third seed sixth seas unto. Saw from </p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4">
-        						<img src="img/testimonials/t2.jpg" alt="">
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Davil Saden</h4>
-									<p>Him, made can't called over won't there on divide there male fish beast own his day third seed sixth seas unto. Saw from </p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4">
-        						<img src="img/testimonials/t1.jpg" alt="">
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Elite Martin</h4>
-									<p>Him, made can't called over won't there on divide there male fish beast own his day third seed sixth seas unto. Saw from </p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4">
-        						<img src="img/testimonials/t2.jpg" alt="">
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Davil Saden</h4>
-									<p>Him, made can't called over won't there on divide there male fish beast own his day third seed sixth seas unto. Saw from </p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4">
-        						<img src="img/testimonials/t1.jpg" alt="">
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Elite Martin</h4>
-									<p>Him, made can't called over won't there on divide there male fish beast own his day third seed sixth seas unto. Saw from </p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4">
-        						<img src="img/testimonials/t2.jpg" alt="">
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Davil Saden</h4>
-									<p>Him, made can't called over won't there on divide there male fish beast own his day third seed sixth seas unto. Saw from </p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        		</div>
-			</div>
-		</div>
-	</div>
-	<!--================ End Testimonial Area =================-->
+              <!-- Clean Monogram Fallback if profile.jpg is not uploaded yet -->
+              <div id="avatar-fallback" style="display:none;"
+                class="w-full h-full bg-gradient-to-br from-slate-800 to-slate-950 flex-col items-center justify-center text-white">
+                <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-400">DMS</span>
+                <span class="text-[10px] font-mono text-slate-400 mt-1">JAKARTA, ID</span>
+              </div>
 
-	<!--================ Start Newsletter Area =================-->
-	<section class="newsletter_area">
-		<div class="container">
-			<div class="row justify-content-center align-items-center">
-				<div class="col-lg-12">
-					<div class="subscription_box text-center">
-						<h2 class="text-uppercase text-white">get update from anywhere</h2>
-						<p class="text-white">
-							Bearing Void gathering light light his eavening unto dont afraid. 
-						</p>
-						<div class="subcribe-form" id="mc_embed_signup">
-							<form target="_blank" novalidate="true" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01" method="get" class="subscription relative">
-								<input name="EMAIL" placeholder="Email address" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Email address'" required="" type="email">
-								<div style="position: absolute; left: -5000px;">
-									<input name="b_36c4fd991d266f23781ded980_aefe40901a" tabindex="-1" value="" type="text">
-								</div>
-								<button class="primary-btn hover d-inline">Get Started</button>
-								<div class="info"></div>
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Newsletter Area =================-->
+              <!-- Signature LinkedIn #OPENTOWORK Bottom Arc -->
+              <div class="absolute inset-0 otw-badge-ring flex items-end justify-center pb-2.5 pointer-events-none">
+                <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest text-white uppercase drop-shadow">
+                  #OPENTOWORK
+                </span>
+              </div>
+            </div>
+          </div>
 
-	<!--================Footer Area =================-->
-	<footer class="footer_area">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-12">
-					<div class="footer_top flex-column">
-						<div class="footer_logo">
-							<a href="#">
-								<img src="img/logo.png" alt="">
-							</a>
-							<h4>Follow Me</h4>
-						</div>
-						<div class="footer_social">
-							<a href="#"><i class="fa fa-facebook"></i></a>
-							<a href="#"><i class="fa fa-twitter"></i></a>
-							<a href="#"><i class="fa fa-dribbble"></i></a>
-							<a href="#"><i class="fa fa-behance"></i></a>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="row footer_bottom justify-content-center">
-				<p class="col-lg-8 col-sm-12 footer-text">
-					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-			</div>
-		</div>
-	</footer>
-	<!--================End Footer Area =================-->
+          <!-- Live Active Status Pill -->
+          <div class="mt-3 flex justify-center">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              Open to New Opportunities
+            </span>
+          </div>
+        </div>
 
-	<!-- Optional JavaScript -->
-	<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-	<script src="js/jquery-3.2.1.min.js"></script>
-	<script src="js/popper.js"></script>
-	<script src="js/bootstrap.min.js"></script>
-	<script src="js/stellar.js"></script>
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="vendors/nice-select/js/jquery.nice-select.min.js"></script>
-	<script src="vendors/isotope/imagesloaded.pkgd.min.js"></script>
-	<script src="vendors/isotope/isotope-min.js"></script>
-	<script src="vendors/owl-carousel/owl.carousel.min.js"></script>
-	<script src="js/jquery.ajaxchimp.min.js"></script>
-	<script src="js/mail-script.js"></script>
-	<!--gmaps Js-->
-	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCjCGmQ0Uq4exrzdcL6rvxywDDOvfAu6eE"></script>
-	<script src="js/gmaps.min.js"></script>
-	<script src="js/theme.js"></script>
+        <!-- Main Intro & Recruiter Pitch -->
+        <div class="flex-1 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              <i class="fa-solid fa-location-dot text-emerald-500 mr-1.5"></i>Jakarta, Indonesia
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              Currently @ PT OTO Multiartha
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Deden Muhammad Syarifudin
+          </h1>
+
+          <p class="mt-2 text-lg sm:text-xl font-semibold text-emerald-600 dark:text-emerald-400">
+            Solution Engineer &bull; ITSM Specialist &bull; Application Support Engineer
+          </p>
+
+          <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+            Solution Engineer with <strong>5+ years of experience</strong> in Application Support, IT Operations, and IT Service Management (ITSM). Proven track record supporting <strong>25+ business-critical enterprise applications</strong>, maintaining <strong>&gt;95% SLA</strong>, administering <strong>Ivanti ITSM</strong>, and safeguarding mission-critical EOD/EOM/EOY operations across finance, pharmaceutical, and distribution industries.
+          </p>
+
+          <!-- Direct Recruiter Action Bar -->
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3 no-print">
+            <a href="https://www.linkedin.com/in/deden-syarifudin" target="_blank"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-sm font-semibold shadow-md transition">
+              <i class="fa-brands fa-linkedin text-base"></i>
+              <span>LinkedIn Profile</span>
+            </a>
+
+            <a href="mailto:dedensyarifudin@gmail.com"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-sm font-semibold transition">
+              <i class="fa-solid fa-envelope text-emerald-500"></i>
+              <span>dedensyarifudin@gmail.com</span>
+            </a>
+
+            <a href="tel:+6285155429040"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-sm font-mono font-medium transition">
+              <i class="fa-solid fa-phone text-emerald-500"></i>
+              <span>+62 851-5542-9040</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HR Key Metrics Strip -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-500">5+ Yrs</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Enterprise IT & Support</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">25+ Apps</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Business-Critical Systems</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-500">&gt;95% SLA</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Consistent Resolution Rate</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">30–40/Day</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Incidents & Service Requests</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="text-xl sm:text-2xl font-extrabold text-amber-500 flex items-center gap-1.5">
+            <i class="fa-solid fa-trophy text-lg"></i> 2020
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Best Performance Award</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CAREER MAP SECTION -->
+  <section id="career-map" class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-500">Live Career Radar</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Interactive Career Journey Map</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Click any company card below or use the tour controls to fly across my current and previous workplaces.
+          </p>
+        </div>
+
+        <!-- Map Tour Controls -->
+        <div class="flex items-center gap-2 no-print">
+          <button onclick="prevStop()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-semibold transition">
+            <i class="fa-solid fa-chevron-left mr-1"></i> Prev
+          </button>
+          <button id="tourBtn" onclick="toggleTour()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-md shadow-emerald-500/20 transition">
+            <i id="tourIcon" class="fa-solid fa-play mr-1.5"></i> <span id="tourText">Auto-Tour Journey</span>
+          </button>
+          <button onclick="nextStop()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-semibold transition">
+            Next <i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Map + Synchronized Career Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Interactive Leaflet Map Container -->
+        <div class="lg:col-span-7 relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl min-h-[380px] sm:min-h-[460px]">
+          <div id="map" class="w-full h-full min-h-[380px] sm:min-h-[460px] z-10"></div>
+
+          <!-- Floating Legend HUD -->
+          <div class="absolute bottom-4 left-4 z-20 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs shadow-lg">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                <span class="font-semibold">Current Workplace</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
+                <span class="text-slate-600 dark:text-slate-300">Previous Roles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Career Timeline Cards -->
+        <div id="experience" class="lg:col-span-5 flex flex-col gap-3">
+          <!-- Cards populated dynamically via JS so map & cards stay 100% synced -->
+          <div id="careerCardsContainer" class="flex flex-col gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Active Role Deep-Dive Panel -->
+      <div id="roleDetailPanel" class="mt-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg transition-all">
+        <!-- Populated dynamically when a location is selected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY PROJECTS & ENTERPRISE IMPACT -->
+  <section id="projects" class="py-12 lg:py-16 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-500">Proven Track Record</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Flagship Initiatives & Operational Impact</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Key enterprise migrations, mission-critical production support, and reporting automations delivered in production.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              Flagship Migration Project
+            </span>
+            <span class="text-xs font-mono text-slate-400">PT OTO Multiartha</span>
+          </div>
+          <h3 class="text-lg font-bold">Enterprise ITSM Migration: BMC Remedy to Ivanti ITSM</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Led end-to-end platform migration and onboarding from legacy BMC Remedy to Ivanti ITSM. Designed approval workflows, service catalogs, role-based access controls, and reporting dashboards while driving cross-functional user adoption.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">Ivanti ITSM</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">Workflow Automation</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">Change Management</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400">
+              Core Multifinance Production
+            </span>
+            <span class="text-xs font-mono text-slate-400">25+ Applications</span>
+          </div>
+          <h3 class="text-lg font-bold">NetSol Financial Suite (NFS) & Critical Period Stability</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Manage daily L2/L3 production support, deployment validation, and system verification for NetSol Financial Suite (NFS) and 25+ enterprise apps—ensuring smooth EOD, EOM, and EOY financial closings with zero major business disruption.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">NetSol NFS</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">EOD/EOM/EOY Ops</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">&gt;95% SLA</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-purple-500/15 text-purple-600 dark:text-purple-400">
+              Data & SLA Analytics
+            </span>
+            <span class="text-xs font-mono text-slate-400">SQL & SSRS</span>
+          </div>
+          <h3 class="text-lg font-bold">Operational Reporting, Data Validation & RCA</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Develop SQL queries and SSRS operational reports to validate production data integrity, monitor incident resolution SLAs across 30–40 daily tickets, and deliver root cause analysis (RCA) to Application, DBA, and Infrastructure stakeholders.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">SQL Querying</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">SSRS Reporting</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">Root Cause Analysis</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400">
+              Best Performance Award 2020
+            </span>
+            <span class="text-xs font-mono text-slate-400">Borden Eagle Indonesia</span>
+          </div>
+          <h3 class="text-lg font-bold">SAP Business One & Enterprise Identity Operations</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Spearheaded SAP Business One operational support, Active Directory governance, Microsoft Office 365 & Google Workspace administration, and endpoint lifecycle management—recognized with Best Performance Award 2020.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">SAP Business One</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">Active Directory</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800">O365 & Workspace</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS, COMPETENCIES & EDUCATION -->
+  <section id="skills" class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Technical Skills Matrix -->
+        <div class="lg:col-span-8">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-500">Capabilities</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-6">Technical Stack & Core Competencies</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2.5 font-bold text-base mb-3">
+                <i class="fa-solid fa-gears text-emerald-500"></i>
+                <span>ITSM & Service Management</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Ivanti ITSM Admin</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Incident Management</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Problem Management</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Change Management</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Service Request</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">SLA Monitoring</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Root Cause Analysis</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2.5 font-bold text-base mb-3">
+                <i class="fa-solid fa-layer-group text-sky-500"></i>
+                <span>Enterprise Applications & Platforms</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">NetSol Financial Suite (NFS)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">SAP Business One</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Microsoft Office 365</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Google Workspace</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Active Directory</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2.5 font-bold text-base mb-3">
+                <i class="fa-solid fa-database text-purple-500"></i>
+                <span>Database & Reporting</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">SQL Querying</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">SSRS Reporting</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Data Validation</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Operational Reporting</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2.5 font-bold text-base mb-3">
+                <i class="fa-solid fa-handshake text-amber-500"></i>
+                <span>Delivery & Web Technologies</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Stakeholder Management</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Vendor Coordination</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">UAT & Deployment</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">HTML / CSS / Bootstrap</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Webflow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Recognition -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-500">Background</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-6">Education & Awards</h2>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </div>
+            <h3 class="font-bold text-lg">Bachelor of Computer Science</h3>
+            <p class="text-sm text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">Universitas Budi Luhur</p>
+            <div class="mt-3 flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">GPA: 3.41</span>
+              <span>Graduated 2018</span>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-500/10 via-white to-white dark:from-amber-500/10 dark:via-slate-900 dark:to-slate-900 border border-amber-500/30">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-award text-lg"></i>
+            </div>
+            <h3 class="font-bold text-lg">Best Performance Award 2020</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Awarded at <strong>Eagle Info Pharma / Borden Eagle Indonesia</strong> for outstanding operational reliability and IT infrastructure delivery.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA -->
+  <footer class="py-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="font-bold text-base">Deden Muhammad Syarifudin</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          Solution Engineer &bull; ITSM Specialist &bull; Application Support Engineer &bull; Jakarta, Indonesia
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-sm font-medium no-print">
+        <a href="https://www.linkedin.com/in/deden-syarifudin" target="_blank" class="text-slate-500 hover:text-[#0A66C2] transition">
+          <i class="fa-brands fa-linkedin text-lg"></i>
+        </a>
+        <a href="mailto:dedensyarifudin@gmail.com" class="text-slate-500 hover:text-emerald-500 transition">
+          <i class="fa-solid fa-envelope text-lg"></i>
+        </a>
+        <a href="https://wa.me/6285155429040" target="_blank" class="text-slate-500 hover:text-emerald-500 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Authentic Career Data from Deden's CV
+    const careerStops = [
+      {
+        id: 'oto',
+        current: true,
+        company: 'PT OTO Multiartha',
+        role: 'Solution Engineer',
+        period: 'Mar 2023 – Present',
+        location: 'Jakarta Selatan, Indonesia',
+        coords: [-6.2246, 106.8058],
+        zoom: 13,
+        badge: 'CURRENT ROLE • ACTIVE',
+        summary: 'Managing production support for 25+ business-critical multifinance applications, administering Ivanti ITSM, and safeguarding EOD/EOM/EOY operations.',
+        highlights: [
+          'Manage operational support for 25+ business-critical applications, handling 30–40 incidents and service requests daily.',
+          'Maintain SLA achievement above 95% through proactive monitoring, prioritization, and escalation management.',
+          'Serve as Ivanti ITSM Administrator responsible for workflow configuration, access management, service catalog maintenance, and reporting.',
+          'Led end-to-end ITSM Migration from BMC Remedy to Ivanti ITSM across cross-functional teams.',
+          'Support NetSol Financial Suite (NFS) production environment, deployment validation, and critical EOD, EOM, and EOY processing with zero major disruption.'
+        ]
+      },
+      {
+        id: 'eagle',
+        current: false,
+        company: 'Eagle Info Pharma / Borden Eagle Indonesia',
+        role: 'IT Operations',
+        period: 'Aug 2019 – Dec 2022',
+        location: 'Tangerang, Banten',
+        coords: [-6.2088, 106.5650],
+        zoom: 12,
+        badge: 'BEST PERFORMANCE AWARD 2020',
+        summary: 'Managed enterprise identity, cloud collaboration platforms, SAP Business One operations, and IT infrastructure reliability.',
+        highlights: [
+          'Managed user provisioning, Active Directory, Microsoft Office 365, Google Workspace, and endpoint lifecycle management.',
+          'Supported SAP Business One operations, core IT infrastructure, backup monitoring, and vendor coordination.',
+          'Awarded Best Performance Award 2020 for excellence in IT operations and service reliability.'
+        ]
+      },
+      {
+        id: 'nabati',
+        current: false,
+        company: 'PT Pinus Merah Abadi (Nabati Group)',
+        role: 'Application Support',
+        period: 'Jul 2018 – Jul 2019',
+        location: 'Bandung, Jawa Barat',
+        coords: [-6.9389, 107.6625],
+        zoom: 12,
+        badge: 'FMCG DISTRIBUTION',
+        summary: 'Delivered nationwide distribution application support, UAT coordination, deployment assistance, and end-user training.',
+        highlights: [
+          'Provided application support, troubleshooting, UAT assistance, deployment support, and user training.',
+          'Coordinated closely with development and operations teams to accelerate issue resolution and improve application adoption.'
+        ]
+      },
+      {
+        id: 'ditra',
+        current: false,
+        company: 'PT Ditra Manunggal Jaya',
+        role: 'IT Support Intern',
+        period: 'Jan 2017 – Jan 2018',
+        location: 'Jakarta, Indonesia',
+        coords: [-6.2355, 106.7475],
+        zoom: 13,
+        badge: 'EARLY CAREER',
+        summary: 'Built strong foundational IT support, system testing, documentation, and operational monitoring skills.',
+        highlights: [
+          'Provided first-level technical support, application testing, technical documentation, monitoring, and user assistance.'
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+    let tourInterval = null;
+    let markers = [];
+
+    // Initialize Map
+    const map = L.map('map', {
+      center: careerStops[0].coords,
+      zoom: 11,
+      zoomControl: true,
+      scrollWheelZoom: false
+    });
+
+    const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    });
+
+    const lightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    });
+
+    darkTiles.addTo(map);
+
+    // Draw Career Route Polyline
+    const routeCoords = careerStops.map(s => s.coords);
+    L.polyline(routeCoords, {
+      color: '#10b981',
+      weight: 3,
+      opacity: 0.65,
+      dashArray: '8, 8'
+    }).addTo(map);
+
+    // Add Custom Markers
+    careerStops.forEach((stop, idx) => {
+      const iconHtml = stop.current
+        ? `<div class="radar-marker"><div class="radar-ring"></div><div class="radar-dot"></div></div>`
+        : `<div class="past-marker"></div>`;
+
+      const customIcon = L.divIcon({
+        html: iconHtml,
+        className: 'custom-career-pin',
+        iconSize: stop.current ? [44, 44] : [16, 16],
+        iconAnchor: stop.current ? [22, 22] : [8, 8]
+      });
+
+      const marker = L.marker(stop.coords, { icon: customIcon }).addTo(map);
+
+      marker.bindPopup(`
+        <div class="p-2 min-w-[210px]">
+          <div class="text-[10px] font-mono font-bold uppercase ${stop.current ? 'text-emerald-500' : 'text-blue-400'}">
+            ${stop.period}
+          </div>
+          <div class="font-bold text-sm mt-0.5">${stop.company}</div>
+          <div class="text-xs font-semibold text-slate-400">${stop.role}</div>
+          <div class="text-[11px] text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${stop.location}</div>
+        </div>
+      `);
+
+      marker.on('click', () => selectStop(idx, false));
+      markers.push(marker);
+    });
+
+    // Render Synchronized Career Cards & Detail Panel
+    function renderUI() {
+      const container = document.getElementById('careerCardsContainer');
+      container.innerHTML = careerStops.map((stop, idx) => {
+        const isSelected = idx === activeIndex;
+        return `
+          <button onclick="selectStop(${idx}, true)"
+            class="w-full text-left p-4 rounded-2xl border transition-all duration-200 ${
+              isSelected
+                ? 'bg-emerald-500/10 border-emerald-500 shadow-md shadow-emerald-500/10'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-emerald-500/40'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold ${stop.current ? 'text-emerald-500' : 'text-slate-500 dark:text-slate-400'}">
+                ${stop.period}
+              </span>
+              ${stop.current
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950">NOW</span>`
+                : `<span class="text-[11px] font-mono text-slate-400">#0${idx + 1}</span>`
+              }
+            </div>
+            <div class="font-bold text-base mt-1 text-slate-900 dark:text-white">${stop.role}</div>
+            <div class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">${stop.company}</div>
+            <div class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-map-pin text-emerald-500"></i>
+              <span>${stop.location}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const active = careerStops[activeIndex];
+      document.getElementById('roleDetailPanel').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold ${
+              active.current ? 'bg-emerald-500/15 text-emerald-500' : 'bg-blue-500/15 text-blue-500'
+            }">
+              <span>${active.badge}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-2">${active.role} — ${active.company}</h3>
+            <p class="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400 mt-1">
+              ${active.period} &bull; ${active.location}
+            </p>
+          </div>
+          <div class="text-xs font-mono text-slate-400">
+            Stop ${activeIndex + 1} of ${careerStops.length}
+          </div>
+        </div>
+
+        <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 font-medium">${active.summary}</p>
+
+        <ul class="mt-4 space-y-2.5">
+          ${active.highlights.map(item => `
+            <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-200">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-1 shrink-0"></i>
+              <span>${item}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+
+    function selectStop(index, stopTour = true) {
+      if (stopTour && tourInterval) {
+        toggleTour();
+      }
+      activeIndex = index;
+      const stop = careerStops[index];
+      renderUI();
+      map.flyTo(stop.coords, stop.zoom, { duration: 1.3 });
+      setTimeout(() => markers[index].openPopup(), 450);
+    }
+
+    function nextStop() {
+      const next = (activeIndex + 1) % careerStops.length;
+      selectStop(next, true);
+    }
+
+    function prevStop() {
+      const prev = (activeIndex - 1 + careerStops.length) % careerStops.length;
+      selectStop(prev, true);
+    }
+
+    function toggleTour() {
+      const btnText = document.getElementById('tourText');
+      const btnIcon = document.getElementById('tourIcon');
+
+      if (tourInterval) {
+        clearInterval(tourInterval);
+        tourInterval = null;
+        btnText.textContent = 'Auto-Tour Journey';
+        btnIcon.className = 'fa-solid fa-play mr-1.5';
+      } else {
+        btnText.textContent = 'Stop Tour';
+        btnIcon.className = 'fa-solid fa-pause mr-1.5';
+        tourInterval = setInterval(() => {
+          const next = (activeIndex + 1) % careerStops.length;
+          selectStop(next, false);
+        }, 3800);
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+        map.removeLayer(darkTiles);
+        lightTiles.addTo(map);
+      } else {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+        map.removeLayer(lightTiles);
+        darkTiles.addTo(map);
+      }
+    }
+
+    // Initial Load
+    renderUI();
+    setTimeout(() => markers[0].openPopup(), 600);
+  </script>
 </body>
-
 </html>
