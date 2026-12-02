@@ -157,28 +157,46 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
 
-        <!-- LinkedIn-Style Profile Picture with #OPENTOWORK Frame -->
+                <!-- LinkedIn-Style Profile Picture with Highly Visible #OPENTOWORK Arc -->
         <div class="relative shrink-0 group">
-          <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-emerald-500 via-teal-400 to-sky-500 shadow-2xl shadow-emerald-500/20">
+          <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-emerald-500 via-teal-400 to-slate-700 shadow-2xl shadow-emerald-500/25">
             <div class="relative w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center">
-              <!-- Place your LinkedIn photo as 'profile.jpg' in the root GitHub repo -->
+              
+              <!-- Zoomed out profile.jpg directly inside the container -->
               <img src="profile.jpg" alt="Deden Muhammad Syarifudin"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-top scale-100"
                 onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';" />
 
-              <!-- Clean Monogram Fallback if profile.jpg is not uploaded yet -->
+              <!-- Clean Monogram Fallback if profile.jpg has error -->
               <div id="avatar-fallback" style="display:none;"
                 class="w-full h-full bg-gradient-to-br from-slate-800 to-slate-950 flex-col items-center justify-center text-white">
                 <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-400">DMS</span>
                 <span class="text-[10px] font-mono text-slate-400 mt-1">JAKARTA, ID</span>
               </div>
 
-              <!-- Signature LinkedIn #OPENTOWORK Bottom Arc -->
-              <div class="absolute inset-0 otw-badge-ring flex items-end justify-center pb-2.5 pointer-events-none">
-                <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest text-white uppercase drop-shadow">
-                  #OPENTOWORK
-                </span>
-              </div>
+              <!-- High Contrast LinkedIn #OPENTOWORK Banner & Shadow Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+              
+              <!-- Exact Curved LinkedIn SVG Badging with Enhanced Typography -->
+              <svg viewBox="0 0 200 200" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+                <defs>
+                  <linearGradient id="otwGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#047857" stop-opacity="0" />
+                    <stop offset="25%" stop-color="#047857" stop-opacity="0.95" />
+                    <stop offset="50%" stop-color="#10b981" stop-opacity="1" />
+                    <stop offset="75%" stop-color="#047857" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#047857" stop-opacity="0" />
+                  </linearGradient>
+                  <!-- Lower and tighter text path matching the bottom arc border -->
+                  <path id="otwTextArc" d="M 28,135 A 82,82 0 0,0 172,135" />
+                </defs>
+                <!-- Heavy dark green background arc to guarantee readability -->
+                <path d="M 16,138 A 92,92 0 0,0 184,138" fill="none" stroke="url(#otwGrad)" stroke-width="26" stroke-linecap="round" />
+                <!-- Extra-bold white #OPENTOWORK curved label with shadow helper -->
+                <text fill="#ffffff" font-size="12.5" font-weight="900" letter-spacing="2.8" class="font-sans antialiased">
+                  <textPath href="#otwTextArc" startOffset="50%" text-anchor="middle">#OPENTOWORK</textPath>
+                </text>
+              </svg>
             </div>
           </div>
 
@@ -190,6 +208,7 @@
             </span>
           </div>
         </div>
+
 
         <!-- Main Intro & Recruiter Pitch -->
         <div class="flex-1 text-center lg:text-left">
